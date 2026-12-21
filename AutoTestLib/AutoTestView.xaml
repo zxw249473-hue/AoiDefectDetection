@@ -1,0 +1,131 @@
+﻿<UserControl x:Class="AutoTestLib.AutoTestView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:Event="http://schemas.microsoft.com/expression/2010/interactivity"
+             xmlns:local="clr-namespace:AutoTestLib"
+             xmlns:Hwindow="clr-namespace:HalconDotNet;assembly=halcondotnetxl"
+             xmlns:ScottPlot="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             x:Name="UserControlAutoTest"
+             >
+    <Event:Interaction.Triggers>
+        <Event:EventTrigger EventName="Loaded">
+            <Event:InvokeCommandAction Command="{Binding CommandUserControlLoaded}" CommandParameter="{Binding ElementName=UserControlAutoTest}"/>
+        </Event:EventTrigger>
+    </Event:Interaction.Triggers>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"></RowDefinition>
+            <RowDefinition Height="100"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="1" BorderBrush="white" BorderThickness="2" Margin="2,2,2,2">
+        </Border>
+        <Border Grid.Row="0" BorderBrush="white" BorderThickness="2" Margin="2,2,2,2">
+        </Border>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"></ColumnDefinition>
+                <ColumnDefinition Width="1*"></ColumnDefinition>
+                <ColumnDefinition Width="300"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" BorderBrush="white" BorderThickness="2" Margin="2,2,2,2">
+            </Border>
+            <Border Grid.Column="1" BorderBrush="white" BorderThickness="2" Margin="2,2,2,2">
+            </Border>
+            <Border Grid.Column="2" BorderBrush="white" BorderThickness="2" Margin="2,2,2,2">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="1*"></RowDefinition>
+                        <RowDefinition Height="1*"></RowDefinition>
+                        <RowDefinition Height="1*"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <local:UserControl_gauge TitleText="温度(℃)" MaxValue="100" MinValue="0" CurrentValue="{Binding Temp}"  Grid.Row =" 0" />
+                    <local:UserControl_gauge  TitleText="湿度(RH)"  MaxValue="100" MinValue="0" CurrentValue="{Binding Humidity}" Grid.Row =" 1"/>
+                    <StackPanel Orientation="Vertical" Grid.Row="2" VerticalAlignment="Bottom">
+                        <Button Command="{Binding CommandStartTest}" IsEnabled="{Binding StartTestIsEnabled}" Content="开始" FontSize="40"></Button>
+                        <Button Command="{Binding CommandEndTest}" IsEnabled="{Binding EndTestIsEnabled}" Content="停止" FontSize="40"></Button>
+                    </StackPanel>
+                </Grid>
+                
+            </Border>
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"></RowDefinition>
+                    <RowDefinition Height="1*"></RowDefinition>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Row="0" Foreground="White" FontSize="40" TextAlignment="Center">视觉检测结果</TextBlock>
+                
+                <Border Grid.Row="0" BorderBrush="white" BorderThickness="2" Margin="2,2,2,2">
+                </Border>
+                <Border Grid.Row="1" BorderBrush="white" BorderThickness="2" Margin="2,2,2,2">
+                    <Hwindow:HSmartWindowControlWPF Grid.Row="1" x:Name="hSmartWindowControlWPF"></Hwindow:HSmartWindowControlWPF>
+                </Border>
+            </Grid>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"></RowDefinition>
+                    <RowDefinition Height="1*"></RowDefinition>
+                    <RowDefinition Height="1*"></RowDefinition>
+                </Grid.RowDefinitions>
+                
+                <Border Grid.Row="0" BorderBrush="white" BorderThickness="2" Margin="2,2,2,2">
+                </Border>
+                <TextBlock Grid.Row="0" Foreground="White" FontSize="40" TextAlignment="Center">图表数据统计</TextBlock>
+                
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"></ColumnDefinition>
+                        <ColumnDefinition Width="1*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="0" BorderBrush="white" BorderThickness="2" Margin="2,2,2,2" >
+                        <ScottPlot:WpfPlot Name="plotLine" Background="Transparent"></ScottPlot:WpfPlot>
+                    </Border>
+                    <Border Grid.Column="1" BorderBrush="white" BorderThickness="2" Margin="2,2,2,2" >
+                        <ScottPlot:WpfPlot Name="plotBar" Background="Transparent"></ScottPlot:WpfPlot>
+                    </Border>
+                </Grid>
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1*"></ColumnDefinition>
+                        <ColumnDefinition Width="1*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="1" BorderBrush="white" BorderThickness="2" Margin="2,2,2,2" >
+                        <ScottPlot:WpfPlot Name="plotPie" Background="Transparent"></ScottPlot:WpfPlot>
+                    </Border>
+                    <Border Grid.Column="0" BorderBrush="white" BorderThickness="2" Margin="2,2,2,2" >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="30"></RowDefinition>
+                                <RowDefinition Height="1*"></RowDefinition>
+                            </Grid.RowDefinitions>
+                            <TextBlock Foreground="White" Grid.Row="0" FontSize="16" HorizontalAlignment="Center">缺陷面积分布</TextBlock>
+                            <DataGrid Background="Transparent" Grid.Row="1" Name="gridDefect" ItemsSource="{Binding DefectRows}" AutoGenerateColumns="False" IsReadOnly="True">
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="BorderBrush" Value="white"></Setter>
+                                        <Setter Property="BorderThickness" Value="1,1,1,1"></Setter>
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Foreground" Value="White"/>
+                                        <Setter Property="FontWeight" Value="Bold"/>
+                                        <Setter Property="FontSize" Value="14"/>
+                                        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding ID}" Width="1*"/>
+                                    <DataGridTextColumn Header="面积" Binding="{Binding Area}" Width="1*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+        <Grid Grid.Row="1">
+            <TextBlock Background="{Binding TestResultBackground}" Text="{Binding TestResultText, Mode=TwoWay}" FontSize="80" Foreground="White" TextAlignment="Center" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"></TextBlock>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,30 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="AoiDefectDetection/AoiDefectDetection.csproj" Id="c509a908-1df9-496e-ba7d-fef1125186ef">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="AutoTestLib/AutoTestLib.csproj" Id="b6f16c9d-89e8-4c56-a504-af0c0e41eb4f">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="dic_lib/dic_lib.csproj" Id="f6eb3483-284a-4d70-b88c-1df5390a26c3">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="LineCameraLib/LineCameraLib.csproj" Id="cf49b8ac-108c-493b-9ff5-4f3b19c585ec">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="ParamLib/ParamLib.csproj" Id="cabf171d-9700-4af3-8de0-98641a7059a5">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="ParamSetLib/ParamSetLib.csproj" Id="cbee79d7-fb2a-417b-a219-551c097bdd8b">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="ProjectManageLib/ProjectManageLib.csproj" Id="9b0accf6-e8be-4ed6-82fe-967c4e25afcd">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="VisionAlgorithmLib/VisionAlgorithmLib.csproj" Id="1ae847cc-c27e-4b19-876b-248b4acc3a8b">
+    <Platform Solution="Debug|x64" Project="x64" />
+  </Project>
+</Solution>

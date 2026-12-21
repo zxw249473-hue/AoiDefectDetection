@@ -1,0 +1,75 @@
+﻿<Window x:Class="AoiDefectDetection.MyShell"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:AoiDefectDetection"
+        xmlns:Event="http://schemas.microsoft.com/expression/2010/interactivity"
+        xmlns:Prism="http://www.codeplex.com/prism"
+        mc:Ignorable="d"
+        x:Name="shellWindow"
+        Title="MainWindow" Height="450" Width="800" WindowStyle="None" WindowState="{Binding ShellWindowState}">
+    <Event:Interaction.Triggers>
+        <Event:EventTrigger EventName="Loaded">
+            <Event:InvokeCommandAction Command="{Binding CommandWindowLoaded}" CommandParameter="{Binding ElementName=shellWindow}"/>
+        </Event:EventTrigger>
+    </Event:Interaction.Triggers>
+    <Grid>
+        <Grid.Background>
+            <RadialGradientBrush Center="0.35,0.3"
+                         RadiusX="0.9"
+                         RadiusY="0.9">
+                <GradientStop Color="#F4F0FF" Offset="0" />
+                <GradientStop Color="#9B7BFF" Offset="0.45" />
+                <GradientStop Color="#5B4BC4" Offset="0.75" />
+                <GradientStop Color="#24234D" Offset="1" />
+            </RadialGradientBrush>
+        </Grid.Background>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="170"></ColumnDefinition>
+            <ColumnDefinition Width="1*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"></RowDefinition>
+            <RowDefinition Height="1*"></RowDefinition>
+            <RowDefinition Height="30"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"></ColumnDefinition>
+                <ColumnDefinition Width="1*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="AOI缺陷检测" FontSize="20" Margin="5,0,0,0" Foreground="White"></TextBlock>
+            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button  Command="{Binding CommandMinWindow}" Margin="0,0,5,0" Height="25" Width="40">
+                    <Image x:Name="MinImage"></Image>
+                </Button>
+                <Button  Command="{Binding CommandMaxWindow}" Margin="0,0,5,0" Height="25" Width="40">
+                    <Image x:Name="MaxImage"></Image>
+                </Button>
+                <Button Command="{Binding CommandCloseWindow}" Margin="0,0,5,0" Height="25" Width="40">
+                    <Image x:Name="CloseImage"></Image>
+                </Button>
+            </StackPanel>
+        </Grid>
+        <Border Grid.Row="1" Grid.Column="1" BorderBrush="White" BorderThickness="2" >
+            <ContentControl Prism:RegionManager.RegionName="MainNavigationContent"></ContentControl>
+        </Border>
+        <Border Grid.Row="1" Grid.Column="0" BorderBrush="White" BorderThickness="2">
+            <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                <Button x:Name="ProjectManage" Content="工程管理" Command="{Binding CommandNavigationView}" CommandParameter="ProjectManageView" Height="120" Margin="20 20 20 50" FontSize="20" Background="#FF2F3B98" Foreground="White"></Button>
+                <Button x:Name="AutoTest" Content="自动测试" Command="{Binding CommandNavigationView}" CommandParameter="AutoTestView" Height="120" Margin="20 20 20 50" FontSize="20" Background="#FF2F3B98" Foreground="White"></Button>
+                <Button x:Name="ParamSet" Content="参数设置" Command="{Binding CommandNavigationView}" CommandParameter="ParamSetView" Height="120" Margin="20 20 20 50" FontSize="20" Background="#FF2F3B98" Foreground="White"></Button>
+            </StackPanel>
+        </Border>
+        <Grid Grid.Row="2" Grid.ColumnSpan="2">
+            <Border BorderBrush="White" BorderThickness="1">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding CameraConnectStatusText}" Background="{Binding CameraConnectStatusColor}" FontSize="20" Foreground="White" Padding="5,0,5,0"></TextBlock>
+                    <TextBlock Text="{Binding PlcConnectStatusText}" Background="{Binding PlcConnectStatusColor}" FontSize="20" Foreground="White" Padding="5,0,5,0"></TextBlock>
+                    <TextBlock Text="{Binding TempHumidConnectStatusText}" Background="{Binding TempHumidConnectStatusColor}" FontSize="20" Foreground="White" Padding="5,0,5,0"></TextBlock>
+            </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

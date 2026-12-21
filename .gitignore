@@ -1,0 +1,15 @@
+# Visual Studio and build output
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+# Restored packages and local vendor binaries
+/packages/
+*.dll
+*.exe
+*.pdb
+
+# Local AOI projects, settings, and captured images
+/Projects/

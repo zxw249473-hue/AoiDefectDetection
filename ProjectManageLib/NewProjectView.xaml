@@ -1,0 +1,26 @@
+﻿<UserControl x:Class="ProjectManageLib.NewProjectView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ProjectManageLib"
+             mc:Ignorable="d" 
+             d:DesignHeight="300" d:DesignWidth="500">
+    <Grid Background="white">
+        <StackPanel Orientation="Vertical" VerticalAlignment="Top">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock FontSize="30" Background="#FFF0F0F0">工程名称：</TextBlock>
+                <TextBox Text="{Binding ProjectName, UpdateSourceTrigger=LostFocus}" Width="350" FontSize="30" Background="#FFF0F0F0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal">
+                <TextBlock FontSize="30" Background="#FFF0F0F0">工程路径：</TextBlock>
+                <TextBox Text="{Binding ProjectPath,UpdateSourceTrigger=LostFocus}" Width="250" FontSize="30" Background="#FFF0F0F0"/>
+                <Button x:Name="BtnSelectProject" Command="{Binding CommandSelectProjectPath}" FontSize="30" Width="100">选择</Button>
+            </StackPanel>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom">
+            <Button x:Name="BtnCreateProject" Command="{Binding CommandCreateProject}" FontSize="30" Width="100" Margin="30,10,30,50">新建</Button>
+            <Button x:Name="BtnClosePopup" Command="{Binding CommandClosePopup}" FontSize="30" Width="100" Margin="30,10,30,50">退出</Button>
+        </StackPanel>
+    </Grid>
+</UserControl>
